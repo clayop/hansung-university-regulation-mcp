@@ -2,9 +2,11 @@
 
 한성대학교 규정관리시스템의 규정을 검색하고 조회할 수 있는 MCP(Model Context Protocol) 서버입니다.
 
+stdio(로컬) 방식과 Remote HTTP(Cloudflare Workers) 방식 모두 지원합니다.
+
 ## 설치
 
-### Claude Desktop
+### Claude Desktop (로컬 stdio)
 
 `claude_desktop_config.json`에 추가:
 
@@ -19,11 +21,52 @@
 }
 ```
 
+### Claude Desktop (Remote HTTP)
+
+```json
+{
+  "mcpServers": {
+    "hansung-regulation": {
+      "url": "https://hansung-regulation-mcp.clayop.workers.dev/mcp"
+    }
+  }
+}
+```
+
 ### Claude Code
 
 ```bash
 claude mcp add hansung-regulation -- npx -y hansung-university-regulation-mcp
 ```
+
+### Claude Web / Claude Mobile
+
+1. Settings > MCP Servers (or Integrations)
+2. "Add MCP Server" 클릭
+3. URL 입력: `https://hansung-regulation-mcp.clayop.workers.dev/mcp`
+
+### ChatGPT
+
+1. Settings > MCP (또는 Connectors/Tools)
+2. "Add MCP Server" 선택
+3. URL 입력: `https://hansung-regulation-mcp.clayop.workers.dev/mcp`
+
+### Cursor / Windsurf 등 IDE
+
+MCP 설정 파일에 추가:
+
+```json
+{
+  "mcpServers": {
+    "hansung-regulation": {
+      "command": "npx",
+      "args": ["-y", "hansung-university-regulation-mcp"]
+    }
+  }
+}
+```
+
+또는 Remote HTTP URL 사용: `https://hansung-regulation-mcp.clayop.workers.dev/mcp`
 
 ## 도구 (Tools)
 
